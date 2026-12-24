@@ -92,8 +92,8 @@
 
     async function cargar() {
       const res = await fetch('/users');
-      const devs = await res.json();
-      tabla.innerHTML = devs.map((d, i) => `
+      const users = await res.json();
+      tabla.innerHTML = users.map((d, i) => `
         <tr>
           <td>${i + 1}</td>
           <td>${d.nombre}</td>
@@ -130,7 +130,7 @@
     }
 
     async function borrar(id) {
-      await fetch(`//${id}`, { method: 'DELETE' });
+      await fetch(`/users/${id}`, { method: 'DELETE' });
       cargar();
     }
 

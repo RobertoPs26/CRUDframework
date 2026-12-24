@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../db');
 
-// GET /devs
+// GET 
 router.get('/', async (req, res, next) => {
   try {
     const r = await pool.query('SELECT * FROM usuarios ORDER BY id');
@@ -12,7 +12,7 @@ router.get('/', async (req, res, next) => {
   }
 });
 
-// POST /devs
+// POST 
 router.post('/', async (req, res, next) => {
   try {
     const { nombre, edad, habilidades } = req.body;
@@ -26,7 +26,7 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// PUT /devs/:id
+// PUT /users/:id
 router.put('/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -44,7 +44,7 @@ router.put('/:id', async (req, res, next) => {
   }
 });
 
-// DELETE //:id
+// DELETE /users/:id
 router.delete('/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
